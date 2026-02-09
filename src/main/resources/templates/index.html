@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Posts</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fb;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            border-radius: 14px;
+            padding: 24px 30px;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+
+        /* Buttons */
+        .btn-modern {
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        /* Table */
+        table th {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #6b7280;
+        }
+
+        table td {
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        /* Input */
+        .form-control {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container my-5">
+
+    <!-- ===== HEADER ===== -->
+    <div class="page-header d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="fw-bold mb-1">Blog Dashboard</h2>
+            <p class="mb-0 opacity-75">Manage your posts like a pro</p>
+        </div>
+        <a href="/new" class="btn btn-light btn-modern px-4">
+            + New Post
+        </a>
+    </div>
+
+    <!-- ===== QUICK ACTION ===== -->
+    <div class="card mb-4">
+        <div class="card-body p-4">
+            <h5 class="fw-semibold mb-3">Quick Actions</h5>
+
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <input type="number"
+                           id="postIdInput"
+                           class="form-control"
+                           placeholder="Enter Post ID">
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-warning btn-modern w-100" onclick="editPost()">
+                        ✏️ Edit Post
+                    </button>
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-danger btn-modern w-100" onclick="deletePost()">
+                        🗑 Delete Post
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== POSTS TABLE ===== -->
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Content</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="post, stat : ${listPosts}">
+                        <td class="fw-semibold" th:text="${stat.count}">1</td>
+                        <td th:text="${post.title}">Title</td>
+                        <td th:text="${post.author}">Author</td>
+                        <td class="text-muted" th:text="${post.content}">Content</td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(listPosts)}">
+                        <td colspan="4" class="text-center py-5 text-muted">
+                            🚫 No blog posts found
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script>
+    function editPost() {
+        const id = document.getElementById("postIdInput").value;
+        if (id) {
+            window.location.href = "/edit/" + id;
+        } else {
+            alert("Please enter a valid Post ID.");
+        }
+    }
+
+    function deletePost() {
+        const id = document.getElementById("postIdInput").value;
+        if (id && confirm("Are you sure you want to delete post ID " + id + "?")) {
+            window.location.href = "/delete/" + id;
+        } else if (!id) {
+            alert("Please enter a valid Post ID.");
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
