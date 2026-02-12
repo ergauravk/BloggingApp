@@ -48,8 +48,10 @@ public class PostController {
     }
 
     @GetMapping("/delete/{id}")
-    public String deletePost(@PathVariable int id) {
-        repo.deleteById(id);
+    public String deletePost(@PathVariable("id") Integer id) {
+        if (repo.existsById(id)) {
+            repo.deleteById(id);
+        }
         return "redirect:/";
     }
 
