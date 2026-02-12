@@ -1,4 +1,4 @@
-📝 BloggingApp
+<h1>📝 BloggingApp</h1>
 
 A full-stack Blog Application built using Java, Spring Boot, Hibernate, and MySQL.
 This application allows users to create, read, update, and delete blog posts with a clean and responsive UI built using Bootstrap and HTML.
